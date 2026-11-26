@@ -4,6 +4,7 @@ namespace Mamarmite\UIDEndpoint\Templates;
 
 
 use Mamarmite\UIDEndpoint\Adapters\AdapterFactory;
+use Mamarmite\UIDEndpoint\Helpers\JSONHelper;
 use Mamarmite\UIDEndpoint\UID;
 
 if (!defined('ABSPATH')) {
@@ -79,7 +80,7 @@ class ArchiveTemplate extends AbstractTemplate
                                 <a href="<?php echo $base_preview . $entity->uid->full(); ?>" title="<?php echo $entity->uid->full(); ?>" class="btn" target="_self"><?php echo $entity->uid->full(); ?></a>
                                 <a href="<?php echo $base_json . $entity->uid->full(); ?>" title="<?php echo $entity->uid->full(); ?>" class="btn" target="_self">json</a>
 <script type="application/ld+json" class="unique-id-endpoint" id="<?php echo $entity->uid->full(); ?>">
-<?php echo \wp_json_encode($entity->transform(true), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>
+<?php JSONHelper::render_json($entity->transform(true)); ?>
 </script>
                             </li>
                             <?php

@@ -2,6 +2,7 @@
 namespace Mamarmite\UIDEndpoint;
 
 use Mamarmite\UIDEndpoint\Adapters\AdapterFactory;
+use Mamarmite\UIDEndpoint\Helpers\JSONHelper;
 
 if (!defined('ABSPATH')) {
     die('Invalid request.');
@@ -24,7 +25,7 @@ function print_schema_jsonld_head()
                 ?>
                 <link rel="canonical-jsonld" href="<?php echo $json_endpoint_url; ?>" type="json" />
                 <script type="application/ld+json" class="unique-id-endpoint">
-                    <?php echo \wp_json_encode($entity->transform(true), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>
+                    <?php JSONHelper::render_json($entity->transform(true)); ?>
                 </script>
                 <?php
             }

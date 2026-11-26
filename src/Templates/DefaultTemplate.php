@@ -2,6 +2,8 @@
 
 namespace Mamarmite\UIDEndpoint\Templates;
 
+use Mamarmite\UIDEndpoint\Helpers\JSONHelper;
+
 if (!defined('ABSPATH')) {
     die('Invalid request.');
 }
@@ -24,7 +26,7 @@ class DefaultTemplate extends AbstractTemplate
         ?>
         <link rel="canonical-jsonld" href="<?php echo $this->json_endpoint_url; ?>" type="json" />
         <script type="application/ld+json" class="unique-id-endpoint">
-            <?php echo \wp_json_encode($this->entity->transform(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>
+            <?php JSONHelper::render_json($this->entity->transform()); ?>
         </script>
         <?php
     }
