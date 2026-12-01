@@ -1,6 +1,8 @@
 <?php
 namespace Mamarmite\UIDEndpoint\Adapters;
 
+use Mamarmite\UIDEndpoint\Helpers\PostHelper;
+
 if (!defined('ABSPATH')) {
     die('Invalid request.');
 }
@@ -30,7 +32,8 @@ class AdapterFactory
     public static function create(\WP_Post $post): SchemaAdapterInterface|null
     {
         $postType = strtolower($post->post_type);
-        if (self::is_supported($post)) {
+
+        if (self::is_public_and_supported_entity($post)) {
             $adapterClass = self::$adapters[$postType];
             return new $adapterClass($post);
         }
@@ -53,6 +56,12 @@ class AdapterFactory
             return array_key_exists($post->post_type, static::$adapters);
         }
         return false;
+    }
+
+
+    public static function is_public_and_supported_entity( \WP_Post $post ): bool {
+        return PostHelper::is_public_entity($post)
+            && self::is_supported( $post );
     }
 
     public static function get_supported_post_type(): array {
